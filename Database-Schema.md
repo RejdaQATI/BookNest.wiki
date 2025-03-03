@@ -25,7 +25,6 @@ This document provides a detailed overview of the database schema for the Book M
 |-----------------------|------------------------|---------------------------------------|
 | `id`                  | BIGINT (Primary Key)   | AUTO_INCREMENT                       |
 | `title`               | VARCHAR(255)           | NOT NULL                             |
-| `isbn`                | VARCHAR(13)            | UNIQUE, NOT NULL                     |
 | `category_id`         | BIGINT (Foreign Key)   | NULL, References `categories(id)`    |
 | `description`         | TEXT                   | NULL                                 |
 | `available`           | BOOLEAN                | DEFAULT TRUE                         |
@@ -40,7 +39,6 @@ This document provides a detailed overview of the database schema for the Book M
 CREATE TABLE books (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL,
-    isbn VARCHAR(13) UNIQUE NOT NULL,
     category_id BIGINT NULL,
     description TEXT NULL,
     available BOOLEAN DEFAULT TRUE,
@@ -150,13 +148,7 @@ CREATE TABLE book_author (
 ## 🛠️ **5. Indexing Strategy**
 
 - **Indexes on:**
-   - `isbn` in `books` for quick lookup.
    - Foreign keys (`category_id`, `author_id`).
-
-**SQL Example for Index:**
-```sql
-CREATE INDEX idx_isbn ON books(isbn);
-```
 
 ---
 
@@ -183,8 +175,8 @@ WHERE a.name = 'George Orwell';
 ## 🛡️ **7. Constraints and Best Practices**
 
 - **Foreign Key Constraints:** Ensure referential integrity.
-- **Not NULL Constraints:** Prevent missing critical information (e.g., `title`, `isbn`).
-- **Indexing:** On frequently searched fields like `isbn` and `title`.
+- **Not NULL Constraints:** Prevent missing critical information (e.g., `title`, ...).
+- **Indexing:** On frequently searched fields like `author` and `title`.
 
 ---
 
