@@ -61,7 +61,6 @@ To verify that the API requests for managing books work correctly and can:
 {
   "title": "To Kill a Mockingbird",
   "author": "Harper Lee",
-  "isbn": "9780061120084",
   "category": "Classic",
   "description": "A novel about moral growth and racism."
 }
