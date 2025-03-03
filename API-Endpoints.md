@@ -24,7 +24,6 @@ http://your-domain/api
     "id": 1,
     "title": "The Great Gatsby",
     "author": "F. Scott Fitzgerald",
-    "isbn": "9780141182636",
     "category": "Fiction",
     "available": true
   },
@@ -32,7 +31,6 @@ http://your-domain/api
     "id": 2,
     "title": "1984",
     "author": "George Orwell",
-    "isbn": "9780451524935",
     "category": "Dystopian",
     "available": false
   }
@@ -53,7 +51,6 @@ http://your-domain/api
   "id": 1,
   "title": "The Great Gatsby",
   "author": "F. Scott Fitzgerald",
-  "isbn": "9780141182636",
   "category": "Fiction",
   "available": true
 }
@@ -77,7 +74,6 @@ http://your-domain/api
 {
   "title": "To Kill a Mockingbird",
   "author": "Harper Lee",
-  "isbn": "9780061120084",
   "category": "Classic",
   "description": "A novel about the serious issues of rape and racial inequality."
 }
@@ -99,7 +95,7 @@ http://your-domain/api
 {
   "message": "Validation error",
   "errors": {
-    "isbn": ["The isbn has already been taken."]
+    "id": ["The id has already been taken."]
   }
 }
 ```
@@ -182,7 +178,6 @@ http://your-domain/api
     "id": 1,
     "title": "The Great Gatsby",
     "author": "F. Scott Fitzgerald",
-    "isbn": "9780141182636",
     "category": "Fiction",
     "available": true
   }
