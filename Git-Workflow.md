@@ -1,4 +1,4 @@
-### 🌱 **Git Workflow for BookNest Project** 🌱
+# 🌱 **Git Workflow for BookNest Project** 🌱
 
 This document outlines the Git workflow for managing the development of the BookNest project, ensuring a clean and efficient process for version control and collaboration.
 
