@@ -1,6 +1,6 @@
-# 📚 BookNest API Endpoints
+# 📚 **BookNest API Endpoints**
 
-This document provides a comprehensive list of API endpoints for managing books in the BookNest library system. Each endpoint is documented with its method, URL, parameters, and response examples.
+This document provides a comprehensive list of API endpoints for managing books and authors in the BookNest library system. Each endpoint is documented with its method, URL, parameters, and response examples.
 
 ---
 
@@ -26,13 +26,6 @@ http://your-domain/api
     "author": "F. Scott Fitzgerald",
     "category": "Fiction",
     "available": true
-  },
-  {
-    "id": 2,
-    "title": "1984",
-    "author": "George Orwell",
-    "category": "Dystopian",
-    "available": false
   }
 ]
 ```
@@ -43,60 +36,20 @@ http://your-domain/api
 - **Endpoint:** `/books/{id}`
 - **Method:** `GET`
 - **Description:** Retrieves details of a single book based on its ID.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the book.
-- **Response Example:**
-```json
-{
-  "id": 1,
-  "title": "The Great Gatsby",
-  "author": "F. Scott Fitzgerald",
-  "category": "Fiction",
-  "available": true
-}
-```
-
-- **Error Response:**
-```json
-{
-  "message": "Livre non trouvé"
-}
-```
 
 ---
 
 ### 1.3 **Add a New Book**
 - **Endpoint:** `/books`
 - **Method:** `POST`
-- **Description:** Creates a new book in the library.
 - **Request Body Example:**
 ```json
 {
   "title": "To Kill a Mockingbird",
-  "author": "Harper Lee",
-  "category": "Classic",
-  "description": "A novel about the serious issues of rape and racial inequality."
-}
-```
-
-- **Response Example:**
-```json
-{
-  "message": "Livre créé avec succès",
-  "data": {
-    "id": 3,
-    "title": "To Kill a Mockingbird"
-  }
-}
-```
-
-- **Validation Errors:**
-```json
-{
-  "message": "Validation error",
-  "errors": {
-    "id": ["The id has already been taken."]
-  }
+  "author_ids": [1],
+  "category_id": 2,
+  "year": 1960,
+  "description": "A novel about racial inequality."
 }
 ```
 
@@ -105,81 +58,127 @@ http://your-domain/api
 ### 1.4 **Update a Book**
 - **Endpoint:** `/books/{id}`
 - **Method:** `PUT`
-- **Description:** Updates the information of an existing book.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the book to update.
-- **Request Body Example:**
-```json
-{
-  "title": "To Kill a Mockingbird (Updated Edition)",
-  "available": false
-}
-```
-
-- **Response Example:**
-```json
-{
-  "message": "Livre mis à jour avec succès",
-  "data": {
-    "id": 3,
-    "title": "To Kill a Mockingbird (Updated Edition)",
-    "available": false
-  }
-}
-```
-
-- **Error Response:**
-```json
-{
-  "message": "Livre non trouvé"
-}
-```
 
 ---
 
 ### 1.5 **Delete a Book**
 - **Endpoint:** `/books/{id}`
 - **Method:** `DELETE`
-- **Description:** Deletes a book from the library.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the book to delete.
+
+---
+
+### 🔍 **Search Books**
+- **Endpoint:** `/books/search`
+- **Method:** `GET`
+
+---
+
+## 🖋️ **2. Authors Endpoints**
+
+### 2.1 **List All Authors**
+- **Endpoint:** `/authors`
+- **Method:** `GET`
+- **Description:** Retrieves a list of all authors.
+- **Response Example:**
+```json
+[
+  {
+    "id": 1,
+    "name": "George Orwell",
+    "bio": "English novelist and essayist"
+  }
+]
+```
+
+---
+
+### 2.2 **Get a Single Author**
+- **Endpoint:** `/authors/{id}`
+- **Method:** `GET`
+- **Description:** Retrieves details of a single author based on their ID.
 - **Response Example:**
 ```json
 {
-  "message": "Livre supprimé avec succès"
+  "id": 1,
+  "name": "George Orwell",
+  "bio": "English novelist and essayist"
 }
 ```
 
 - **Error Response:**
 ```json
 {
-  "message": "Livre non trouvé"
+  "message": "Auteur non trouvé"
 }
 ```
 
 ---
 
-## 🔍 **Search Books**
-- **Endpoint:** `/books/search`
-- **Method:** `GET`
-- **Description:** Searches books by title or author.
-- **Query Parameters:**
-   - `title` (string, optional): Title of the book.
-   - `author` (string, optional): Author of the book.
-- **Example Request:**
-```
-/books/search?title=Gatsby&author=Fitzgerald
+### 2.3 **Add a New Author**
+- **Endpoint:** `/authors`
+- **Method:** `POST`
+- **Request Body Example:**
+```json
+{
+  "name": "J.K. Rowling",
+  "bio": "British author, best known for the Harry Potter series"
+}
 ```
 
 - **Response Example:**
 ```json
-[
-  {
-    "id": 1,
-    "title": "The Great Gatsby",
-    "author": "F. Scott Fitzgerald",
-    "category": "Fiction",
-    "available": true
+{
+  "message": "Auteur créé avec succès",
+  "data": {
+    "id": 3,
+    "name": "J.K. Rowling"
   }
-]
+}
 ```
+
+---
+
+### 2.4 **Update an Author**
+- **Endpoint:** `/authors/{id}`
+- **Method:** `PUT`
+- **Request Body Example:**
+```json
+{
+  "name": "J.K. Rowling",
+  "bio": "British author"
+}
+```
+
+- **Response Example:**
+```json
+{
+  "message": "Auteur mis à jour avec succès",
+  "data": {
+    "id": 3,
+    "name": "J.K. Rowling"
+  }
+}
+```
+
+---
+
+### 2.5 **Delete an Author**
+- **Endpoint:** `/authors/{id}`
+- **Method:** `DELETE`
+- **Response Example:**
+```json
+{
+  "message": "Auteur supprimé avec succès"
+}
+```
+
+- **Error Response:**
+```json
+{
+  "message": "Auteur non trouvé"
+}
+```
+
+---
+
+This documentation should help you understand the API structure. If you need further assistance, just let me know! 😊
