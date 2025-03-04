@@ -14,7 +14,7 @@ http://your-domain/api
 ## 📚 **1. Books Endpoints**
 
 ### 1.1 **List All Books**
-- **Endpoint:** `/livres`
+- **Endpoint:** `/books`
 - **Method:** `GET`
 - **Description:** Retrieves a list of all books available in the library.
 - **Response Example:**
@@ -40,7 +40,7 @@ http://your-domain/api
 ---
 
 ### 1.2 **Get a Single Book**
-- **Endpoint:** `/livres/{id}`
+- **Endpoint:** `/books/{id}`
 - **Method:** `GET`
 - **Description:** Retrieves details of a single book based on its ID.
 - **Path Parameter:**
@@ -66,7 +66,7 @@ http://your-domain/api
 ---
 
 ### 1.3 **Add a New Book**
-- **Endpoint:** `/livres`
+- **Endpoint:** `/books`
 - **Method:** `POST`
 - **Description:** Creates a new book in the library.
 - **Request Body Example:**
@@ -103,7 +103,7 @@ http://your-domain/api
 ---
 
 ### 1.4 **Update a Book**
-- **Endpoint:** `/livres/{id}`
+- **Endpoint:** `/books/{id}`
 - **Method:** `PUT`
 - **Description:** Updates the information of an existing book.
 - **Path Parameter:**
@@ -138,7 +138,7 @@ http://your-domain/api
 ---
 
 ### 1.5 **Delete a Book**
-- **Endpoint:** `/livres/{id}`
+- **Endpoint:** `/books/{id}`
 - **Method:** `DELETE`
 - **Description:** Deletes a book from the library.
 - **Path Parameter:**
@@ -160,7 +160,7 @@ http://your-domain/api
 ---
 
 ## 🔍 **Search Books**
-- **Endpoint:** `/livres/search`
+- **Endpoint:** `/books/search`
 - **Method:** `GET`
 - **Description:** Searches books by title or author.
 - **Query Parameters:**
@@ -168,7 +168,7 @@ http://your-domain/api
    - `author` (string, optional): Author of the book.
 - **Example Request:**
 ```
-/livres/search?title=Gatsby&author=Fitzgerald
+/books/search?title=Gatsby&author=Fitzgerald
 ```
 
 - **Response Example:**
