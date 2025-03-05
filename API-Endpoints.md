@@ -1,6 +1,6 @@
 # 📚 **BookNest API Endpoints**
 
-This document provides an updated and comprehensive list of API endpoints for managing books in the BookNest library system. Each endpoint is documented with its method, URL, parameters, and response examples.
+Cette documentation fournit une liste complète et mise à jour des endpoints API pour gérer les livres, auteurs et catégories dans le système BookNest. Chaque endpoint est documenté avec sa méthode, URL, paramètres et exemples de réponses.
 
 ---
 
@@ -18,7 +18,7 @@ http://your-domain/api
 ### 1.1 **List All Books**
 - **Endpoint:** `/books`
 - **Method:** `GET`
-- **Description:** Retrieves a list of all books along with their authors and categories.
+- **Description:** Récupère la liste de tous les livres avec leurs auteurs et catégories.
 - **Response Example:**
 ```json
 {
@@ -50,9 +50,9 @@ http://your-domain/api
 ### 1.2 **Get a Single Book**
 - **Endpoint:** `/books/{id}`
 - **Method:** `GET`
-- **Description:** Retrieves details of a single book by ID along with authors and category information.
+- **Description:** Récupère les détails d'un livre par son ID.
 - **Path Parameter:**
-   - `id` (integer, required): ID of the book.
+   - `id` (integer, required): ID du livre.
 - **Response Example:**
 ```json
 {
@@ -76,20 +76,12 @@ http://your-domain/api
 }
 ```
 
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Livre non trouvé"
-}
-```
-
 ---
 
 ### 1.3 **Add a New Book**
 - **Endpoint:** `/books`
 - **Method:** `POST`
-- **Description:** Creates a new book and associates it with authors and a category.
+- **Description:** Crée un nouveau livre.
 - **Request Body Example:**
 ```json
 {
@@ -101,46 +93,12 @@ http://your-domain/api
 }
 ```
 
-- **Response Example:**
-```json
-{
-  "success": true,
-  "book": {
-    "id": 3,
-    "title": "To Kill a Mockingbird",
-    "authors": [
-      {
-        "id": 1,
-        "name": "Harper Lee"
-      }
-    ],
-    "category": {
-      "id": 2,
-      "name": "Classic"
-    }
-  }
-}
-```
-
-- **Validation Errors:**
-```json
-{
-  "success": false,
-  "message": "Validation error",
-  "errors": {
-    "title": ["The title field is required."]
-  }
-}
-```
-
 ---
 
 ### 1.4 **Update a Book**
 - **Endpoint:** `/books/{id}`
 - **Method:** `PUT`
-- **Description:** Updates the information of an existing book, including title, authors, category, and description.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the book to update.
+- **Description:** Met à jour les informations d'un livre existant.
 - **Request Body Example:**
 ```json
 {
@@ -152,47 +110,12 @@ http://your-domain/api
 }
 ```
 
-- **Response Example:**
-```json
-{
-  "success": true,
-  "book": {
-    "id": 3,
-    "title": "To Kill a Mockingbird (Updated Edition)",
-    "authors": [
-      {
-        "id": 1,
-        "name": "Harper Lee"
-      },
-      {
-        "id": 2,
-        "name": "Another Author"
-      }
-    ],
-    "category": {
-      "id": 2,
-      "name": "Classic"
-    }
-  }
-}
-```
-
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Livre non trouvé"
-}
-```
-
 ---
 
 ### 1.5 **Delete a Book**
 - **Endpoint:** `/books/{id}`
 - **Method:** `DELETE`
-- **Description:** Deletes a book from the library and detaches associated authors.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the book to delete.
+- **Description:** Supprime un livre par son ID.
 - **Response Example:**
 ```json
 {
@@ -201,39 +124,39 @@ http://your-domain/api
 }
 ```
 
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Livre non trouvé"
-}
-```
-
 ---
 
 ### 🔍 **Search Books**
 - **Endpoint:** `/books/search`
 - **Method:** `GET`
-- **Description:** Searches books by title or author.
+- **Description:** Recherche des livres par titre ou auteur.
 - **Query Parameters:**
-   - `title` (string, optional): Title of the book.
-   - `author` (string, optional): Author of the book.
+   - `title` (string, optional): Titre du livre.
+   - `author` (string, optional): Nom de l'auteur.
 - **Example Request:**
 ```
 /books/search?title=Gatsby&author=Fitzgerald
 ```
 
+---
+
+## **2. Authors Endpoints**
+
+---
+
+### 2.1 **List All Authors**
+- **Endpoint:** `/authors`
+- **Method:** `GET`
+- **Description:** Récupère la liste de tous les auteurs.
 - **Response Example:**
 ```json
 {
   "success": true,
-  "books": [
+  "authors": [
     {
       "id": 1,
-      "title": "The Great Gatsby",
-      "author": "F. Scott Fitzgerald",
-      "category": "Fiction",
-      "available": true
+      "name": "F. Scott Fitzgerald",
+      "bio": "American novelist."
     }
   ]
 }
@@ -241,14 +164,74 @@ http://your-domain/api
 
 ---
 
-## **2. Category Endpoints**
+### 2.2 **Get a Single Author**
+- **Endpoint:** `/authors/{id}`
+- **Method:** `GET`
+- **Description:** Récupère les détails d'un auteur par son ID.
+- **Response Example:**
+```json
+{
+  "success": true,
+  "author": {
+    "id": 1,
+    "name": "F. Scott Fitzgerald",
+    "bio": "American novelist."
+  }
+}
+```
 
 ---
 
-### 2.1 **List Categories**
+### 2.3 **Add a New Author**
+- **Endpoint:** `/authors`
+- **Method:** `POST`
+- **Description:** Crée un nouvel auteur.
+- **Request Body Example:**
+```json
+{
+  "name": "George Orwell",
+  "bio": "Author of 1984 and Animal Farm."
+}
+```
+
+---
+
+### 2.4 **Update an Author**
+- **Endpoint:** `/authors/{id}`
+- **Method:** `PUT`
+- **Description:** Met à jour un auteur existant.
+- **Request Body Example:**
+```json
+{
+  "name": "G. Orwell",
+  "bio": "Updated bio description"
+}
+```
+
+---
+
+### 2.5 **Delete an Author**
+- **Endpoint:** `/authors/{id}`
+- **Method:** `DELETE`
+- **Description:** Supprime un auteur par son ID.
+- **Response Example:**
+```json
+{
+  "success": true,
+  "message": "Auteur supprimé avec succès"
+}
+```
+
+---
+
+## **3. Category Endpoints**
+
+---
+
+### 3.1 **List All Categories**
 - **Endpoint:** `/categories`
 - **Method:** `GET`
-- **Description:** Retrieves a list of all categories along with the books and authors attached to it.
+- **Description:** Récupère la liste de toutes les catégories.
 - **Response Example:**
 ```json
 {
@@ -265,12 +248,10 @@ http://your-domain/api
 
 ---
 
-### 2.2 **Show Category**
+### 3.2 **Get a Single Category**
 - **Endpoint:** `/categories/{id}`
 - **Method:** `GET`
-- **Description:** Retrieves details a single category by ID along with authors and books information.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the category.
+- **Description:** Récupère les détails d'une catégorie par son ID.
 - **Response Example:**
 ```json
 {
@@ -283,20 +264,12 @@ http://your-domain/api
 }
 ```
 
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Catégorie non trouvée"
-}
-```
-
 ---
 
-### 2.3 **Create a New Category**
+### 3.3 **Add a New Category**
 - **Endpoint:** `/categories`
 - **Method:** `POST`
-- **Description:** Creates a new category to be later associated to books and therefore, author.
+- **Description:** Crée une nouvelle catégorie.
 - **Request Body Example:**
 ```json
 {
@@ -305,37 +278,12 @@ http://your-domain/api
 }
 ```
 
-- **Response Example:**
-```json
-{
-  "success": true,
-  "category": {
-    "id": 2,
-    "name": "Science Fiction",
-    "description": "Futuristic and speculative stories"
-  }
-}
-```
-
-- **Validation Errors:**
-```json
-{
-  "success": false,
-  "message": "Validation error",
-  "errors": {
-    "name": ["The title field is required."]
-  }
-}
-```
-
 ---
 
-### 2.4 **Update a Category**
+### 3.4 **Update a Category**
 - **Endpoint:** `/categories/{id}`
 - **Method:** `PUT`
-- **Description:** Updates the information of an existing category, including books and authors.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the category to update.
+- **Description:** Met à jour une catégorie existante.
 - **Request Body Example:**
 ```json
 {
@@ -344,34 +292,12 @@ http://your-domain/api
 }
 ```
 
-- **Response Example:**
-```json
-{
-  "success": true,
-  "category": {
-    "id": 2,
-    "name": "Sci-Fi",
-    "description": "Updated category description"
-  }
-}
-```
-
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Catégorie non trouvé"
-}
-```
-
 ---
 
-### 2.5 **Delete a Category**
+### 3.5 **Delete a Category**
 - **Endpoint:** `/categories/{id}`
 - **Method:** `DELETE`
-- **Description:** Deletes a category from the library and detaches associated books and authors.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the category to delete.
+- **Description:** Supprime une catégorie par son ID.
 - **Response Example:**
 ```json
 {
@@ -379,165 +305,3 @@ http://your-domain/api
   "message": "Catégorie supprimée avec succès"
 }
 ```
-
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Catégorie non trouvée"
-}
-```
-
----
-
-## 📚 **3. Authors Endpoints**
-
----
-
-### 3.1 **List All Authors**
-- **Endpoint:** `/authors`
-- **Method:** `GET`
-- **Description:** Retrieves a list of all authors along with their books and categories.
-- **Response Example:**
-```json
-{
-  "success": true,
-  "books": [
-    {
-      "id": 1,
-      "title": "The Great Gatsby",
-      "authors": [
-        {
-          "id": 1,
-          "name": "J.K. Rowling",
-          "bio": "British author, best known for Harry Potter."
-        }
-      ]
-    }
-```
-
----
-
-### 3.2 **Get a Single Author**
-- **Endpoint:** `/authors/{id}`
-- **Method:** `GET`
-- **Description:** Retrieves details of a single author by ID along with their books and category information.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the author.
-- **Response Example:**
-```json
-{
-  "success": true,
-  "author": {
-    "id": 1,
-    "name": "J.K. Rowling",
-    "bio": "British author, best known for Harry Potter."
-  }
-}
-```
-
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Auteur non trouvé"
-}
-```
-
----
-
-### 3.3 **Add a New Author**
-- **Endpoint:** `/authors`
-- **Method:** `POST`
-- **Description:** Creates a new author.
-- **Request Body Example:**
-```json
-{
-  "name": "George Orwell",
-  "bio": "Author of 1984 and Animal Farm."
-}
-```
-
-- **Response Example:**
-```json
-{
-  "success": true,
-  "author": {
-    "id": 2,
-    "name": "George Orwell",
-    "bio": "Author of 1984 and Animal Farm."
-  }
-}
-```
-
-- **Validation Errors:**
-```json
-{
-  "success": false,
-  "message": "Validation error",
-  "errors": {
-    "title": ["The name field is required."]
-  }
-}
-```
-
----
-
-### 3.4 **Update an Author**
-- **Endpoint:** `/authors/{id}`
-- **Method:** `PUT`
-- **Description:** Updates the information of an existing author, including books and category.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the author to update.
-- **Request Body Example:**
-```json
-{
-  "name": "G. Orwell",
-  "bio": "Updated bio description"
-}
-```
-
-- **Response Example:**
-```json
-{
-  "success": true,
-  "book": {
-    "id": 2,
-    "name": "G. Orwell",
-    "bio": "Updated bio description"
-  }
-}
-```
-
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Auteur non trouvé"
-}
-```
-
----
-
-### 3.5 **Delete an Author**
-- **Endpoint:** `/authors/{id}`
-- **Method:** `DELETE`
-- **Description:** Deletes an author from the library and detaches associated books.
-- **Path Parameter:**
-   - `id` (integer, required): ID of the author to delete.
-- **Response Example:**
-```json
-{
-  "success": true,
-  "message": "Auteur supprimé avec succès"
-}
-```
-
-- **Error Response:**
-```json
-{
-  "success": false,
-  "message": "Auteur non trouvé"
-}
-```
----
