@@ -198,10 +198,33 @@ composer test
 
 - **Tagging Releases:**  
    - Use **semantic versioning**: `v1.0.0`, `v1.1.0`.  
+   - **Creating a Release Tag:**
    ```bash
    git tag -a v1.0.0 -m "Initial release"
    git push origin v1.0.0
    ```
+   - **Updating a Release:**
+   ```bash
+   git tag -a v1.1.0 -m "New features and bug fixes"
+   git push origin v1.1.0
+   ```
+   - **Viewing Available Tags:**
+   ```bash
+   git tag
+   ```
+   - **Deleting a Tag (if needed):**
+   ```bash 
+   git tag -d v1.0.0
+   git push origin --delete v1.0.0
+   ```
+   - **Creating a GitHub Release:**
+   1. Go to the repository on GitHub 
+   2. Navigate to the **Releases** section
+   3. Click **Draft a new release**
+   4. Select the appropriate tag (or create a new one)
+   5. Add a **title** and **release notes**
+   6. Click **Publish Release**
+
 
 ---
 
