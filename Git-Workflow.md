@@ -105,9 +105,10 @@ git commit -m "Fix login issue with invalid token"
    ```
 
 - **Additional Tests from CI Pipeline :**  
-**1. Checkout Repository**
-```uses: actions/checkout@v3
-```
+      1. **Checkout Repository**
+         ```
+            uses: actions/checkout@v3
+         ```
 
 **2. Setup PHP Environment**
 ```uses: shivammathur/setup-php@v2
