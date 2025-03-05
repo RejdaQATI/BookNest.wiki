@@ -134,29 +134,35 @@ composer lint:fix
 ```
 
 **6. Run Static Analysis**
-```composer analyse
+```bash
+composer analyse
 ```
 
 **7. Generate Swagger Documentation**
-```composer swagger:generate
+```bash
+composer swagger:generate
 ```
 
 **8. Run Database Migrations**
-```php artisan migrate --force
+```bash
+php artisan migrate --force
 ```
 
 **9. Run Tests**
-```composer test
+```bash
+composer test
 ```
 
 **10. Build Application**
-```php artisan config:cache
+```bash
+   php artisan config:cache
    php artisan route:cache
    php artisan view:cache
 ```
 
 **Upload Laravel Build Artifacts**
-```uses: actions/upload-artifact@v4
+```bash
+   uses: actions/upload-artifact@v4
    with: 
      name: application-build
      path: |
