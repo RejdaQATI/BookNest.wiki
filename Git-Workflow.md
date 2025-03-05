@@ -218,12 +218,12 @@ composer test
    git push origin --delete v1.0.0
    ```
    - **Creating a GitHub Release:**
-   > *1.* Go to the repository on GitHub 
-   > *2.* Navigate to the **Releases** section
-   > *3.* Click **Draft a new release**
-   > *4.* Select the appropriate tag (or create a new one)
-   > *5.* Add a **title** and **release notes**
-   > *6.* Click **Publish Release**
+   > - *1.* Go to the repository on GitHub 
+   > - *2.* Navigate to the **Releases** section
+   > - *3.* Click **Draft a new release**
+   > - *4.* Select the appropriate tag (or create a new one)
+   > - *5.* Add a **title** and **release notes**
+   > - *6.* Click **Publish Release**
 
 
 ---
