@@ -105,12 +105,12 @@ git commit -m "Fix login issue with invalid token"
    ```
 
 - **Additional Tests from CI Pipeline :**  
-      1. **Checkout Repository**
+      **1. Checkout Repository**
 ```bash
 uses: actions/checkout@v3
 ```
 
-      2. **Setup PHP Environment**
+      **2. Setup PHP Environment**
 ```bash
 uses: shivammathur/setup-php@v2
    with:
@@ -118,7 +118,7 @@ uses: shivammathur/setup-php@v2
       tools: composer, phpstan, php-cs-fixer
 ```
 
-      3. **Install Dependencies**
+      **3. Install Dependencies**
 ```bash
 composer intall --prefer-dist --no-progress --no-interaction
 ```
