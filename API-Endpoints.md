@@ -410,7 +410,7 @@ http://your-domain/api
         {
           "id": 1,
           "name": "J.K. Rowling",
-          "bio": "British author, best known for Harry Potter.
+          "bio": "British author, best known for Harry Potter."
         }
       ]
     }
