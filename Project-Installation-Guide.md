@@ -116,11 +116,25 @@ The backend should now be available at:
 
 ### 📊 **3. Testing the Installation**
 
-To verify that everything is set up correctly, you can run the following command:
+To verify that everything is set up correctly, you can run the following commands:
 
-```bash
-php artisan test
-```
+- **Run Unit Tests:**  
+   ```bash
+   php artisan test
+   ```
+- **Run Database Migrations Test:**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+- **Run Static Analysis:**  
+   ```bash
+   phpstan analyse
+   ```
+
+- **Check Code Style (Linter):**  
+   ```bash
+   ./vendor/bin/phpcs
+   ```
 
 If all tests pass, your installation is successful! ✅
 
