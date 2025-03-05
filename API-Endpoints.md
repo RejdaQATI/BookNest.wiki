@@ -540,35 +540,4 @@ http://your-domain/api
   "message": "Auteur non trouvé"
 }
 ```
-
----
-
-### 🔍 **Search Authors**
-- **Endpoint:** `/authors/search`
-- **Method:** `GET`
-- **Description:** Searches authors by name or book.
-- **Query Parameters:**
-   - `author` (string, optional): Name of the author.
-   - `book` (string, optional): Title of the book.
-- **Example Request:**
-```
-/authors/search?title=Gatsby&author=Fitzgerald
-```
-
-- **Response Example:**
-```json
-{
-  "success": true,
-  "authors": [
-    {
-      "id": 1,
-      "title": "The Great Gatsby",
-      "author": "F. Scott Fitzgerald",
-      "category": "Fiction",
-      "available": true
-    }
-  ]
-}
-```
-
 ---
