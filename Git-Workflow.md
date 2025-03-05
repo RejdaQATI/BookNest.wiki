@@ -104,6 +104,53 @@ git commit -m "Fix login issue with invalid token"
    ./vendor/bin/phpcs
    ```
 
+- **Additional Tests from CI Pipeline :**  
+**1. Checkout Repository**
+```uses: actions/checkout@v3```
+
+**2. Setup PHP Environment**
+```uses: shivammathur/setup-php@v2
+   with:
+      php-version: '8.2'
+      tools: composer, phpstan, php-cs-fixer```
+
+**3. Install Dependencies**
+```composer intall --prefer-dist --no-progress --no-interaction```
+
+**4. Run Linting**
+```composer lint```
+
+**5. Run Linting Fix (Optional)
+```composer lint:fix```
+
+**6. Run Static Analysis**
+```composer analyse```
+
+**7. Generate Swagger Documentation**
+```composer swagger:generate```
+
+**8. Run Database Migrations**
+```php artisan migrate --force```
+
+**9. Run Tests**
+```composer test```
+
+**10. Build Application**
+```php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache```
+
+**Upload Laravel Build Artifacts**
+```uses: actions/upload-artifact@v4
+   with: 
+     name: application-build
+     path: |
+       bootstrap/cache
+       storage/framework
+       storage/logs
+       public
+```
+
 ---
 
 ## 🔄 **6. Merging Process**
