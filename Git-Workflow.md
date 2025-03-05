@@ -128,7 +128,7 @@ composer intall --prefer-dist --no-progress --no-interaction
 composer lint
 ```
 
-> **5. Run Linting Fix (Optional)
+> **5. Run Linting Fix (Optional)**
 ```bash
 composer lint:fix
 ```
