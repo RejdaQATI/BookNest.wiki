@@ -53,6 +53,14 @@ To verify that the API requests for managing books and authors work correctly an
 | **TC011** | Add a book with missing required data      | Perform a `POST` request without title to `/api/books`          | Error message with status `400 Bad Request`.                   |
 | **TC012** | Update a non-existing book or author       | Perform a `PUT` request to non-existing ID                      | Error message `Not Found` with status `404 Not Found`.         |
 | **TC013** | Delete a non-existing book or author       | Perform a `DELETE` request to non-existing ID                   | Error message `Not Found` with status `404 Not Found`.         |
+| **TC014** | Display all categories       | Perform a `GET` request to /api/categories                   | A list of categories is returned with status 200 OK.         |
+| **TC015** | Display a single category       | Perform a `GET` request to /api/categories/{id}                   | Category details are returned if ID exists, with status 200 OK.         |
+| **TC016** | Add a new category       | Perform a `POST` request with valid date to /api/categories                   | Category is added with status 201 Created.         |
+| **TC017** | Update a category       | Perform a `PUT` request to /api/categories/{id}                   | Category is updated with status 200 OK.         |
+| **TC018** | Delete a category       | Perform a `DELETE` request to /api/categories/{id}                   | Category is deleted with status 200 OK.         |
+| **TC019** | Add a category with missing required data       | Perform a `POST` request without name to /api/categories                   | Error message with status 400 Bad Request.         |
+| **TC020** | Update a non-existing category       | Perform a `PUT` request to non-existing ID                   | Error message `Not Found` with status `404 Not Found`.         |
+| **TC021** | Delete a non-existing category       | Perform a `DELETE` request to non-existing ID                   | Error message `Not Found` with status `404 Not Found`.         |
 
 ---
 
