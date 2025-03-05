@@ -446,7 +446,7 @@ http://your-domain/api
 
 ---
 
-### 3.3 **Add a New Book**
+### 3.3 **Add a New Author**
 - **Endpoint:** `/authors`
 - **Method:** `POST`
 - **Description:** Creates a new author.
@@ -483,7 +483,7 @@ http://your-domain/api
 
 ---
 
-### 3.4 **Update a Book**
+### 3.4 **Update an Author**
 - **Endpoint:** `/authors/{id}`
 - **Method:** `PUT`
 - **Description:** Updates the information of an existing author, including books and category.
